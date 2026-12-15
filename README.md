@@ -237,3 +237,21 @@ app/src/main/assets/   el tablero web (HTML/CSS/JS + versículos)
 3. Telegram con todos los comandos (español + alias). ✅
 4. Luz: stub ✅ → cablear cuando haya interruptor (TODO).
 5. Bluetooth (bocina) — implementado, **probar de último** en la ROM real.
+
+## 10 · Versión web privada (Cloudflare Pages + Access)
+
+La versión web se sirve desde **Cloudflare Pages** y queda detrás de
+**Cloudflare Access**: solo entran los correos autorizados (código de un solo
+uso por correo). Plan gratuito.
+
+- Pages: proyecto conectado a este repo · rama de producción
+  `claude/xiaomi-pad5-dashboard-d08ikt` · sin comando de build · directorio de
+  salida `app/src/main/assets`.
+- Access: aplicación *self-hosted* que cubre `<proyecto>.pages.dev` **y**
+  `*.<proyecto>.pages.dev` (las URLs de vista previa de cada commit también
+  son públicas si no se protegen). Política *Allow* por lista de correos.
+- `app/src/main/assets/_headers`: cabeceras de seguridad (CSP, sin iframes,
+  noindex, sin caché). `robots.txt` bloquea buscadores.
+- Spotify: agregar `https://<proyecto>.pages.dev/` en *Redirect URIs*.
+- Fechas personales: nunca en el repo. Se cargan en cada dispositivo con
+  `…/#fechas=DD.MM.icono.Nombre|…` (ver `js/fechas.js`).
