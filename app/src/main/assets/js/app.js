@@ -33,7 +33,7 @@ const App = (() => {
         document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
       }
     };
-    document.addEventListener("pointerup", go);
+    ["pointerup", "touchend", "click"].forEach(t => document.addEventListener(t, go));
   }
 
   document.addEventListener("DOMContentLoaded", () => { fullscreenOnTouch(); init(); });
