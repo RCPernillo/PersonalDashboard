@@ -22,7 +22,21 @@ const App = (() => {
     Verse.render();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  /* Pantalla completa: instalado desde "Agregar a pantalla principal" ya abre
+     sin barra (manifest display:fullscreen). En una pestaña normal de Chrome,
+     el primer toque pide pantalla completa (el navegador exige un gesto). */
+  function fullscreenOnTouch() {
+    const installed = matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches;
+    if (installed || window.Android || !document.fullscreenEnabled) return;
+    const go = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+      }
+    };
+    document.addEventListener("pointerup", go);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => { fullscreenOnTouch(); init(); });
 
   return { onNewDay };
 })();

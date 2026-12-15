@@ -255,3 +255,9 @@ uso por correo). Plan gratuito.
 - Spotify: agregar `https://<proyecto>.pages.dev/` en *Redirect URIs*.
 - Fechas personales: nunca en el repo. Se cargan en cada dispositivo con
   `…/#fechas=DD.MM.icono.Nombre|…` (ver `js/fechas.js`).
+
+### Pantalla completa (sin barra de Chrome)
+
+Abre el tablero en Chrome → ⋮ → **Agregar a pantalla principal** → **Instalar**.
+El ícono "Tablero" abre en pantalla completa (`manifest.webmanifest`, `display: fullscreen`).
+En una pestaña normal, el primer toque pide pantalla completa.
