@@ -72,6 +72,7 @@ body, .panel, #cabinet, #folder-content, .tab, .btn, input, select, li {
   color: var(--ink-dim);
   margin-bottom: 1.6vh;
   display: flex; align-items: center; justify-content: space-between;
+  white-space: nowrap;
 }
 .panel-label-right { letter-spacing: .18em; font-size: 1.4vh; }
 
@@ -79,7 +80,7 @@ body, .panel, #cabinet, #folder-content, .tab, .btn, input, select, li {
 #glance {
   height: 56vh;
   display: grid;
-  grid-template-columns: 1.28fr 1.02fr 1fr 0.92fr;
+  grid-template-columns: 2.05fr 1.1fr 0.95fr;   /* el reloj se lleva la mitad */
   border-bottom: 1px solid var(--line);
 }
 .panel {
@@ -91,11 +92,11 @@ body, .panel, #cabinet, #folder-content, .tab, .btn, input, select, li {
 .panel:last-child { border-right: none; }
 
 /* 01 · RELOJ */
-.clock-wrap { display: flex; align-items: flex-end; gap: 1vw; flex: 1; min-height: 0; }
-#clock-canvas { flex: 1 1 0; min-width: 0; height: 24vh; display: block; }
-.clock-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: .8vh; padding-bottom: .4vh; }
-#sec-canvas { width: 4.6vw; height: 7vh; display: block; }
-#ampm { font-size: 2vh; letter-spacing: .3em; color: var(--ink-dim); }
+.clock-wrap { display: flex; align-items: center; gap: 1.2vw; flex: 1; min-height: 0; }
+#clock-canvas { flex: 1 1 0; min-width: 0; height: 36vh; display: block; }
+.clock-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1vh; padding-bottom: .6vh; }
+#sec-canvas { width: 6vw; height: 10vh; display: block; }
+#ampm { font-size: 2.4vh; letter-spacing: .3em; color: var(--ink-dim); }
 .clock-foot {
   margin-top: 2.2vh; padding-top: 1.6vh;
   border-top: 1px solid var(--line);
@@ -135,26 +136,7 @@ body, .panel, #cabinet, #folder-content, .tab, .btn, input, select, li {
 }
 .cal-legend .dot { margin-right: .4vw; }
 
-/* 03 · MES */
-#month-list { list-style: none; flex: 1; overflow-y: auto; }
-#month-list li {
-  display: flex; align-items: baseline; gap: .9vw;
-  padding: 1vh 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.7vh;
-}
-#month-list li .d { color: var(--accent); letter-spacing: .08em; white-space: nowrap; }
-#month-list li .t { letter-spacing: .06em; text-transform: uppercase; }
-#month-list li .svc { color: var(--green); font-size: 1.45vh; display: block; margin-top: .3vh; }
-#month-list li.empty { color: var(--ink-dim); border-bottom: none; }
-.mini-btn {
-  background: none; border: 1px solid var(--line); border-radius: 2px;
-  color: var(--ink-dim); font: inherit; font-size: 1.6vh;
-  width: 3vh; height: 3vh; line-height: 1;
-}
-.mini-btn:active { color: var(--accent); border-color: var(--accent); }
-
-/* 04 · VERSÍCULO */
+/* 03 · VERSÍCULO */
 #verse-text {
   flex: 1; font-size: 1.9vh; line-height: 1.75; letter-spacing: .02em;
   overflow: hidden; display: flex; align-items: center;
@@ -236,31 +218,37 @@ input::placeholder { color: var(--ink-dim); letter-spacing: .12em; font-size: 1.
 .folder li .when { color: var(--ink-dim); font-size: 1.35vh; white-space: nowrap; }
 .folder li.empty { color: var(--ink-dim); border-bottom: none; }
 
-/* SPOTIFY */
-#sp-status { font-size: 1.4vh; letter-spacing: .14em; margin-bottom: .6vh; }
-#sp-results li .artist { color: var(--ink-dim); }
-#sp-results li .tick { color: var(--accent); }
-
-/* MENÚS */
-#menu-weeks { display: flex; gap: .6vw; margin-bottom: 2.4vh; }
-.week-btn {
-  font: inherit; font-size: 1.4vh; letter-spacing: .16em;
-  color: var(--ink-dim); background: none;
-  border: 1px solid var(--line); border-radius: 2px;
-  padding: .9vh 1.4vw;
+/* SPOTIFY · reproductor "ahora sonando" estilo iPod ──────────────────────
+   La carátula es un CUADRADO; se consulta la API cada 2 s. */
+#sp-player {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; gap: 2vw;
 }
-.week-btn.sel { color: var(--ink); border-color: var(--ink); }
-.week-btn.cur::after { content: "·"; color: var(--accent); margin-left: .5vw; }
-#menu-name {
-  flex: 1; display: flex; align-items: center;
-  font-size: 4.6vh; letter-spacing: .1em; text-transform: uppercase;
+#sp-art {
+  flex: 0 0 auto; height: 100%; aspect-ratio: 1 / 1; max-width: 48%;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 2px;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
 }
-#folder-menus .btn { align-self: flex-start; }
-
-/* COMPRAS: marcado = verde apagado (señal secundaria) */
-#shop-list li.checked { color: var(--green); }
-#shop-list li.checked .item { text-decoration: line-through; }
-#shop-list li .tick { width: 2vh; color: var(--green); }
+#sp-art.has { border-color: transparent; }
+#sp-info {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.2vh;
+}
+#sp-track {
+  font-size: 3.2vh; letter-spacing: .03em; line-height: 1.12;
+  text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#sp-artist, #sp-album {
+  font-size: 2vh; letter-spacing: .06em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#sp-album { font-size: 1.6vh; letter-spacing: .1em; text-transform: uppercase; }
+#sp-bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: .8vh; }
+#sp-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width .5s linear; }
+#sp-time { display: flex; justify-content: space-between; font-size: 1.4vh; letter-spacing: .1em; }
+#sp-status { color: var(--accent); letter-spacing: .16em; }
+#sp-foot { display: flex; align-items: center; gap: 1vw; margin-top: .6vh; }
 
 /* ── fila de control fija ──────────────────────────────────────────────── */
 #controls {
@@ -269,22 +257,3 @@ input::placeholder { color: var(--ink-dim); letter-spacing: .12em; font-size: 1.
   border-top: 1px solid var(--line);
 }
 #hw-status { font-size: 1.4vh; letter-spacing: .12em; margin-left: auto; }
-
-/* ── editor de eventos ─────────────────────────────────────────────────── */
-#modal-backdrop {
-  position: fixed; inset: 0; z-index: 50;
-  background: rgba(0,0,0,.45);
-  display: flex; align-items: center; justify-content: center;
-}
-#modal {
-  width: 34vw; min-width: 340px;
-  background: var(--bg);
-  border: 1px solid var(--ink); border-radius: 2px;
-  padding: 2.4vh 1.6vw;
-}
-#modal label {
-  display: flex; flex-direction: column; gap: .5vh;
-  font-size: 1.3vh; letter-spacing: .18em; color: var(--ink-dim);
-  margin-bottom: 1.6vh;
-}
-#modal-btns { display: flex; gap: .8vw; margin-top: 2vh; }

@@ -1,4 +1,4 @@
-/* ═══ 04 · VERSÍCULO — Reina-Valera 1960, por día del año ═══
+/* ═══ 03 · VERSÍCULO — Reina-Valera 1960, por día del año ═══
    365 versículos en data/versiculos.json, empaquetados en assets.
    Sin red, sin API: el índice es el día del año (1–365; el 366 en
    bisiesto reutiliza el 365). */

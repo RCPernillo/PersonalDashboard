@@ -44,15 +44,8 @@
       </div>
     </div>
 
-    <div class="panel" id="p-mes">
-      <div class="panel-label">03 · MES
-        <button id="btn-add-event" class="mini-btn" title="Agregar evento">+</button>
-      </div>
-      <ul id="month-list" class="mono"></ul>
-    </div>
-
     <div class="panel" id="p-verso">
-      <div class="panel-label">04 · VERSÍCULO</div>
+      <div class="panel-label">03 · VERSÍCULO</div>
       <div id="verse-text" class="mono"></div>
       <div id="verse-ref" class="mono dim"></div>
     </div>
@@ -63,55 +56,28 @@
   <section id="cabinet">
     <nav id="tabs" class="mono">
       <button class="tab active" data-folder="spotify">SPOTIFY</button>
-      <button class="tab" data-folder="menus">MENÚS</button>
-      <button class="tab" data-folder="notas">NOTAS</button>
-      <button class="tab" data-folder="compras">COMPRAS</button>
     </nav>
 
     <div id="folder-content">
 
       <div class="folder" id="folder-spotify">
-        <div class="row-input">
-          <input id="sp-query" class="mono" type="search" autocomplete="off"
-                 placeholder="BUSCAR CANCIÓN O ARTISTA…">
-          <button id="sp-search" class="btn">BUSCAR</button>
+        <div id="sp-player">
+          <div id="sp-art" aria-hidden="true"></div>
+          <div id="sp-info">
+            <div id="sp-track" class="mono">—</div>
+            <div id="sp-artist" class="mono">—</div>
+            <div id="sp-album" class="mono dim">—</div>
+            <div id="sp-bar"><div id="sp-bar-fill"></div></div>
+            <div id="sp-time" class="mono dim">
+              <span id="sp-cur">0:00</span>
+              <span id="sp-status"></span>
+              <span id="sp-dur">0:00</span>
+            </div>
+            <div id="sp-foot" class="mono">
+              <button id="sp-auth" class="btn">CONECTAR SPOTIFY</button>
+            </div>
+          </div>
         </div>
-        <div id="sp-status" class="mono dim"></div>
-        <ul id="sp-results" class="mono"></ul>
-      </div>
-
-      <div class="folder" id="folder-menus" hidden>
-        <div id="menu-weeks" class="mono">
-          <button class="week-btn" data-week="1">SEMANA 1</button>
-          <button class="week-btn" data-week="2">SEMANA 2</button>
-          <button class="week-btn" data-week="3">SEMANA 3</button>
-          <button class="week-btn" data-week="4">SEMANA 4</button>
-        </div>
-        <div id="menu-name" class="mono"></div>
-        <div class="row-input" id="menu-edit-row" hidden>
-          <input id="menu-input" class="mono" type="text" maxlength="60">
-          <button id="menu-save" class="btn">GUARDAR</button>
-        </div>
-        <button id="menu-edit" class="btn">EDITAR</button>
-      </div>
-
-      <div class="folder" id="folder-notas" hidden>
-        <div class="row-input">
-          <input id="note-input" class="mono" type="text" maxlength="200"
-                 placeholder="NUEVA NOTA…">
-          <button id="note-add" class="btn">AGREGAR</button>
-        </div>
-        <ul id="note-list" class="mono"></ul>
-      </div>
-
-      <div class="folder" id="folder-compras" hidden>
-        <div class="row-input">
-          <input id="shop-input" class="mono" type="text" maxlength="80"
-                 placeholder="AGREGAR A LA LISTA…">
-          <button id="shop-add" class="btn">AGREGAR</button>
-          <button id="shop-clear" class="btn dim">QUITAR MARCADOS</button>
-        </div>
-        <ul id="shop-list" class="mono"></ul>
       </div>
 
     </div>
@@ -125,38 +91,6 @@
   </section>
 
 </main>
-
-<!-- Editor mínimo de eventos (alta/edición/borrado) -->
-<div id="modal-backdrop" hidden>
-  <div id="modal" class="mono">
-    <div class="panel-label">EVENTO</div>
-    <label>FECHA <input id="ev-date" type="date"></label>
-    <label>TÍTULO <input id="ev-title" type="text" maxlength="80"></label>
-    <label>TIPO
-      <select id="ev-type">
-        <option value="church">IGLESIA</option>
-        <option value="friends">AMIGOS</option>
-        <option value="other" selected>OTRO</option>
-      </select>
-    </label>
-    <label>REPETIR
-      <select id="ev-rec">
-        <option value="none" selected>NUNCA</option>
-        <option value="weekly">SEMANAL</option>
-        <option value="monthly">MENSUAL</option>
-      </select>
-    </label>
-    <label>SERVICIO (solo domingos)
-      <input id="ev-service" type="text" maxlength="120"
-             placeholder="EJ: BEVY CANTO, ROBERTO CÁMARA">
-    </label>
-    <div id="modal-btns">
-      <button id="ev-save" class="btn">GUARDAR</button>
-      <button id="ev-delete" class="btn danger" hidden>ELIMINAR</button>
-      <button id="ev-cancel" class="btn dim">CANCELAR</button>
-    </div>
-  </div>
-</div>
 
 <script src="js/db.js"></script>
 <script src="js/theme.js"></script>

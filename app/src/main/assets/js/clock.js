@@ -30,35 +30,39 @@ const Clock = (() => {
       .getPropertyValue("--ink").trim() || "#1a1a1a";
   }
 
-  /* Dibuja `text` centrado en el canvas como matriz de puntos. */
-  function drawMatrix(c, x2d, text) {
+  const GAP = 1.2;                                  // columnas de aire entre caracteres
+  const gw = (ch) => ch === ":" ? 1 : COLS;          // los dos puntos ocupan 1 sola columna
+  const span = (s) => [...s].reduce((a, ch) => a + gw(ch), 0) + (s.length - 1) * GAP;
+
+  /* Dibuja `text` centrado en el canvas como matriz de puntos.
+     `ref` fija la escala (p. ej. "00:00") para que el reloj no cambie de
+     tamaño cuando la hora pasa de 1 a 2 dígitos (9:59 → 10:00). */
+  function drawMatrix(c, x2d, text, ref) {
     const dpr = window.devicePixelRatio || 1;
     const w = c.clientWidth * dpr, h = c.clientHeight * dpr;
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     x2d.clearRect(0, 0, w, h);
 
-    const chars = text.split("");
-    const gapCols = 1.6; // columnas de aire entre caracteres
-    const totalCols = chars.length * COLS + (chars.length - 1) * gapCols;
-    const cell = Math.min(w / totalCols, h / ROWS);
+    const cell = Math.min(w / span(ref || text), h / ROWS);
     const r = cell * 0.38; // radio del punto
-    const ox = (w - totalCols * cell) / 2;
+    const ox = (w - span(text) * cell) / 2;
     const oy = (h - ROWS * cell) / 2;
 
     x2d.fillStyle = ink();
     let cx = ox;
-    for (const ch of chars) {
+    for (const ch of text) {
       const g = GLYPHS[ch] || GLYPHS[" "];
+      const n = gw(ch), c0 = n === 1 ? 2 : 0;       // ":" → solo la columna central
       for (let row = 0; row < ROWS; row++) {
-        for (let col = 0; col < COLS; col++) {
-          if (g[row][col] === "1") {
+        for (let col = 0; col < n; col++) {
+          if (g[row][c0 + col] === "1") {
             x2d.beginPath();
             x2d.arc(cx + (col + .5) * cell, oy + (row + .5) * cell, r, 0, 7);
             x2d.fill();
           }
         }
       }
-      cx += (COLS + gapCols) * cell;
+      cx += (n + GAP) * cell;
     }
   }
 
@@ -83,11 +87,11 @@ const Clock = (() => {
     const text = `${h12}:${String(n.mm).padStart(2, "0")}`;
     if (text !== lastText) {
       lastText = text;
-      drawMatrix(cvs, ctx, text);
+      drawMatrix(cvs, ctx, text, "00:00");
       document.getElementById("ampm").textContent = n.hh < 12 ? "AM" : "PM";
     }
     const sec = String(n.ss).padStart(2, "0");
-    if (sec !== lastSec) { lastSec = sec; drawMatrix(secCvs, secCtx, sec); }
+    if (sec !== lastSec) { lastSec = sec; drawMatrix(secCvs, secCtx, sec, "00"); }
 
     // fecha de hoy (acento naranja vía CSS)
     if (n.d !== lastDay) {

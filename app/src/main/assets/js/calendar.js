@@ -1,7 +1,8 @@
-/* ═══ 02 · CALENDARIO + 03 · MES + editor mínimo de eventos ═══
+/* ═══ 02 · CALENDARIO ═══
    Hoy en naranja; puntos naranja = días con evento; todos los domingos
    marcados como día de culto (verde hueco); domingos con asignación de
-   servicio en verde sólido. */
+   servicio en verde sólido. Los eventos llegan por Telegram
+   (/recordar, /servicio) o vienen sembrados en db.js. */
 "use strict";
 
 const Cal = (() => {
@@ -17,7 +18,6 @@ const Cal = (() => {
     );
 
     renderGrid(n, evDays, svcDays);
-    renderMonthList(n, occ);
   }
 
   function renderGrid(n, evDays, svcDays) {
@@ -65,98 +65,5 @@ const Cal = (() => {
     return i;
   }
 
-  function renderMonthList(n, occ) {
-    const ul = document.getElementById("month-list");
-    ul.innerHTML = "";
-    if (!occ.length) {
-      const li = document.createElement("li");
-      li.className = "empty";
-      li.textContent = "SIN EVENTOS ESTE MES";
-      ul.appendChild(li);
-      return;
-    }
-    for (const o of occ) {
-      const li = document.createElement("li");
-      if (o.day < n.d) li.style.opacity = ".45"; // pasado, atenuado
-
-      const d = document.createElement("span");
-      d.className = "d";
-      const dow = new Date(Date.UTC(n.y, n.m - 1, o.day)).getUTCDay();
-      d.textContent = `${String(o.day).padStart(2, "0")} ${GT.DOW[dow]}`;
-
-      const t = document.createElement("span");
-      t.className = "t";
-      t.textContent = o.ev.title;
-      if (o.ev.serviceText) {
-        const svc = document.createElement("span");
-        svc.className = "svc";
-        svc.textContent = o.ev.serviceText;
-        t.appendChild(svc);
-      }
-      li.appendChild(d);
-      li.appendChild(t);
-      li.addEventListener("click", () => Editor.open(o.ev));
-      ul.appendChild(li);
-    }
-  }
-
   return { render };
-})();
-
-/* ── Editor mínimo (alta/edición/borrado) de eventos ── */
-const Editor = (() => {
-  let editing = null; // evento en edición o null (nuevo)
-
-  const $ = (id) => document.getElementById(id);
-
-  function open(ev) {
-    editing = ev || null;
-    const n = GT.now();
-    $("ev-date").value = ev ? (ev.date || "") : GT.iso(n.y, n.m, n.d);
-    $("ev-title").value = ev ? ev.title : "";
-    $("ev-type").value = ev ? ev.type : "other";
-    $("ev-rec").value = ev ? ev.recurrence : "none";
-    $("ev-service").value = ev ? (ev.serviceText || "") : "";
-    $("ev-delete").hidden = !ev;
-    $("modal-backdrop").hidden = false;
-  }
-
-  function close() { $("modal-backdrop").hidden = true; editing = null; }
-
-  async function save() {
-    const date = $("ev-date").value;
-    const title = $("ev-title").value.trim();
-    if (!date || !title) return;
-    const obj = {
-      title,
-      type: $("ev-type").value,
-      date,
-      recurrence: $("ev-rec").value,
-      serviceText: $("ev-service").value.trim() || undefined,
-      source: editing ? editing.source : "manual",
-      createdAt: editing ? editing.createdAt : Date.now()
-    };
-    if (editing) { obj.id = editing.id; await DB.put("events", obj); }
-    else await DB.add("events", obj);
-    close();
-    Cal.render();
-  }
-
-  async function remove() {
-    if (editing) await DB.del("events", editing.id);
-    close();
-    Cal.render();
-  }
-
-  function init() {
-    $("btn-add-event").addEventListener("click", () => open(null));
-    $("ev-save").addEventListener("click", save);
-    $("ev-delete").addEventListener("click", remove);
-    $("ev-cancel").addEventListener("click", close);
-    $("modal-backdrop").addEventListener("click", (e) => {
-      if (e.target.id === "modal-backdrop") close();
-    });
-  }
-
-  return { init, open };
 })();

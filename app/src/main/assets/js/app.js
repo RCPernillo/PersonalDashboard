@@ -6,7 +6,6 @@ const App = (() => {
   async function init() {
     Theme.init();
     Clock.init();
-    Editor.init();
     Cabinet.init();
     await Promise.all([Cal.render(), Verse.render()]);
 
@@ -21,7 +20,6 @@ const App = (() => {
   function onNewDay() {
     Cal.render();
     Verse.render();
-    Cabinet.renderMenus(); // la semana del mes puede cambiar
   }
 
   document.addEventListener("DOMContentLoaded", init);

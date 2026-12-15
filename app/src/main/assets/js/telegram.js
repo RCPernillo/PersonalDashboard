@@ -1,7 +1,8 @@
 /* ═══ TELEGRAM · receptor de acciones ya parseadas por el shell nativo ═══
    El loop Kotlin manda JSON por window.TG.handle(); aquí se escribe en
    IndexedDB, se refresca la vista y se confirma al chat en español vía
-   Android.telegramReply(chatId, texto). */
+   Android.telegramReply(chatId, texto). Notas y compras ya no se muestran
+   en pantalla: viven en IndexedDB y se consultan con /lista desde Telegram. */
 "use strict";
 
 window.TG = (() => {
@@ -21,7 +22,6 @@ window.TG = (() => {
 
         case "addNote": {
           await DB.add("notes", { text: a.text, createdAt: Date.now() });
-          Cabinet.renderNotes();
           reply(a.chatId, `Nota guardada ✓\n«${a.text}»`);
           break;
         }
@@ -30,7 +30,6 @@ window.TG = (() => {
           for (const item of a.items) {
             await DB.add("shopping", { item, checked: false, createdAt: Date.now() });
           }
-          Cabinet.renderShopping();
           reply(a.chatId, `Agregado a compras ✓\n· ${a.items.join("\n· ")}`);
           break;
         }
@@ -69,7 +68,6 @@ window.TG = (() => {
           if (hit) {
             hit.checked = true;
             await DB.put("shopping", hit);
-            Cabinet.renderShopping();
             reply(a.chatId, `Marcado como comprado ✓ ${hit.item}`);
           } else {
             reply(a.chatId, `No encontré «${a.item}» pendiente en compras.`);
