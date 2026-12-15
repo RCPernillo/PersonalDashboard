@@ -165,7 +165,7 @@ class TelegramPoller(private val activity: MainActivity) {
     private fun cmdServicio(chatId: Long, rest: String) {
         val m = Regex("^(\\d{4}-\\d{2}-\\d{2})\\s+(.+)$").find(rest)
         if (m == null) {
-            sendMessage(chatId, "Uso: /servicio 2026-08-23 Bevy canto, Roberto cámara y multimedia")
+            sendMessage(chatId, "Uso: /servicio 2026-08-23 alabanza, cámara y multimedia")
             return
         }
         val (date, texto) = m.destructured

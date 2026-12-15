@@ -12,19 +12,6 @@
 const Cabinet = (() => {
   const $ = (id) => document.getElementById(id);
 
-  /* ── pestañas (solo SPOTIFY, pero se mantiene el mecanismo) ── */
-  function initTabs() {
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(t =>
-          t.classList.toggle("active", t === tab));
-        const f = tab.dataset.folder;
-        document.querySelectorAll(".folder").forEach(el =>
-          el.hidden = el.id !== "folder-" + f);
-      });
-    });
-  }
-
   /* ─────────────────── SPOTIFY · OAuth PKCE + ahora sonando ─────────────── */
   const SP = {
     CLIENT_ID: "1e69f9c79c434985b671bf24f1caf057", // público (PKCE, sin secreto)
@@ -196,7 +183,7 @@ const Cabinet = (() => {
     $("sp-foot").hidden = !!on;          // con sesión: el botón desaparece
     if (!on) {                           // sin sesión: placeholder neutro
       paint(null);
-      $("sp-track").textContent = "SPOTIFY";
+      $("sp-track").textContent = "—";
       $("sp-artist").textContent = "SIN CONECTAR";
       status(note);
     }
@@ -289,7 +276,6 @@ const Cabinet = (() => {
   }
 
   function init() {
-    initTabs();
     initSpotify();
     initControls();
   }

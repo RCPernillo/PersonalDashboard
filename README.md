@@ -118,7 +118,7 @@ polling** a `getUpdates` — no hay webhook ni servidor.
    - Si el token se te expone alguna vez, revócalo en @BotFather
      (`/mybots` → tu bot → API Token → Revoke) y pega el nuevo.
 
-### Encontrar el chat ID de cada uno (Roberto y esposa)
+### Encontrar el chat ID de cada uno (tuyo y de tu pareja)
 1. Cada persona le escribe cualquier mensaje al bot nuevo (p. ej. "hola").
 2. Abre en el navegador:
    `https://api.telegram.org/bot<TU_TOKEN>/getUpdates`
@@ -135,7 +135,7 @@ polling** a `getUpdates` — no hay webhook ni servidor.
 | `/compra <item>[, item, ...]` | `/shop` | Agrega compras (separa por comas) |
 | `/recordar <AAAA-MM-DD> <título>` | `/reminder` | Evento con fecha |
 | `/recordar <título> semanal\|mensual` | `/reminder` | Evento recurrente (ancla en hoy) |
-| `/servicio <AAAA-MM-DD> <texto>` | — | Asignación del culto de ese domingo, p. ej. `/servicio 2026-08-23 Bevy canto, Roberto cámara y multimedia` |
+| `/servicio <AAAA-MM-DD> <texto>` | — | Asignación del culto de ese domingo, p. ej. `/servicio 2026-08-23 alabanza, cámara y multimedia` |
 | `/lista compra` · `/lista notas` · `/lista` | `/list` | El bot responde con la lista (o todo lo próximo) |
 | `/hecho compra <item>` | `/done` | Marca el item que coincida como comprado |
 

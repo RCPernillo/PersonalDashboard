@@ -66,54 +66,10 @@ const DB = (() => {
     return tx(db, store, "readwrite", s => s.delete(key));
   }
 
-  /* Datos de muestra (primera ejecución): fechas relativas a hoy para que
-     el tablero se vea vivo desde el primer arranque. */
-  async function seed(db) {
-    const now = GT.now();
-    const today = GT.iso(now.y, now.m, now.d);
-    const ts = Date.now();
-
-    // próximo domingo (o hoy si es domingo)
-    const base = new Date(Date.UTC(now.y, now.m - 1, now.d));
-    const toSun = (7 - base.getUTCDay()) % 7;
-    const sun = new Date(base); sun.setUTCDate(base.getUTCDate() + toSun);
-    const sunIso = GT.iso(sun.getUTCFullYear(), sun.getUTCMonth() + 1, sun.getUTCDate());
-    const in3 = new Date(base); in3.setUTCDate(base.getUTCDate() + 3);
-    const in3Iso = GT.iso(in3.getUTCFullYear(), in3.getUTCMonth() + 1, in3.getUTCDate());
-
-    const events = [
-      { title: "CULTO", type: "church", date: sunIso, recurrence: "none",
-        serviceText: "Alabanza, cámara y multimedia",
-        source: "manual", createdAt: ts },
-      { title: "Cena con amigos", type: "friends", date: in3Iso,
-        recurrence: "none", source: "manual", createdAt: ts },
-      { title: "Pago de internet", type: "other",
-        date: GT.iso(now.y, now.m, 5), recurrence: "monthly",
-        source: "manual", createdAt: ts }
-    ];
-    const meals = [
-      { weekNumber: 1, menuName: "Pepián" },
-      { weekNumber: 2, menuName: "Jocón" },
-      { weekNumber: 3, menuName: "Hilachas" },
-      { weekNumber: 4, menuName: "Kak'ik" }
-    ];
-    const notes = [
-      { text: "Comprar gas la próxima semana", createdAt: ts },
-      { text: "Llamar al fontanero", createdAt: ts - 1 }
-    ];
-    const shopping = [
-      { item: "Leche", checked: false, createdAt: ts },
-      { item: "Huevos", checked: false, createdAt: ts - 1 },
-      { item: "Tortillas", checked: true, createdAt: ts - 2 }
-    ];
-
-    await Promise.all([
-      ...events.map(e => tx(db, "events", "readwrite", s => s.add(e))),
-      ...meals.map(m => tx(db, "meals", "readwrite", s => s.put(m))),
-      ...notes.map(n => tx(db, "notes", "readwrite", s => s.add(n))),
-      ...shopping.map(i => tx(db, "shopping", "readwrite", s => s.add(i)))
-    ]);
-  }
+  /* Sin datos de muestra: el tablero arranca vacío. El calendario ya no
+     usa eventos (solo festivos y fechas personales, ver fechas.js); notas,
+     compras y recordatorios llegan por Telegram en la app nativa. */
+  async function seed() {}
 
   return { all, add, put, del };
 })();

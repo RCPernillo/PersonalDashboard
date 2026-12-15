@@ -21,7 +21,7 @@ object Config {
     // Token que entrega @BotFather al crear el bot.
     val TELEGRAM_BOT_TOKEN: String = BuildConfig.TELEGRAM_BOT_TOKEN
 
-    // Chat IDs autorizados: Roberto + esposa, separados por coma en
+    // Chat IDs autorizados: los dos usuarios, separados por coma en
     // local.properties. Cualquier otro chat se ignora.
     val TELEGRAM_CHAT_IDS: Set<Long> = BuildConfig.TELEGRAM_CHAT_IDS
         .split(",")
